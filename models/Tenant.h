@@ -6,14 +6,13 @@
 #include "Person.h"
 using namespace std;
 
-// Tenant "la mot" Person + them thong tin thue phong
 class Tenant : public Person {
 private:
     string maNguoiThue;
-    string maPhong;      // khóa ngoại -> Room
+    string maPhong;     
     double tienCoc;
     string ngayCheckIn;
-    string trangThai;    // "Dang o" / "Da tra phong"
+    string trangThai;   
 
 public:
     Tenant();
@@ -40,7 +39,7 @@ public:
     void display() const override;
 };
 
-// định nghĩa ở dưới
+// định nghĩa ////ở dưới
 
 inline Tenant::Tenant() : tienCoc(0), trangThai("Dang o") {}
 
