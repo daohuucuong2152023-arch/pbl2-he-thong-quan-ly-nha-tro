@@ -1,3 +1,5 @@
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -24,7 +26,7 @@
 #include "services/InvoiceService.h"
 #include "services/CheckinService.h"
 #include "services/DichVuService.h"
-#include "ui/admin.h"
+#include "ui/ImGuiApp.h"
 
 using namespace std;
 
@@ -58,17 +60,21 @@ int main() {
     DichVuService dichVuService(services);
 
 
-    //3.UI
+    //3.UI - Giao dien do hoa chuyen nghiep Dear ImGui
+    HWND hConsole = GetConsoleWindow();
+    if (hConsole) {
+        ShowWindow(hConsole, SW_HIDE);
+    }
 
-    AdminMenu menu(roomService,
-                  tenantService,
-                  contractService,
-                  invoiceService,
-                  checkinService,
-                  dichVuService,
-                  undoService);
+    ImGuiApp gui(roomService,
+                 tenantService,
+                 contractService,
+                 invoiceService,
+                 checkinService,
+                 dichVuService,
+                 undoService);
 
-    bool canLuu = menu.chay();
+    bool canLuu = gui.run();
 
     //luu giữ liệu khi thoát
 

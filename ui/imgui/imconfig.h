@@ -1,0 +1,8 @@
+#pragma once
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#define IMGUI_DISABLE_DEFAULT_SHELL_FUNCTIONS
+#define IMGUI_DISABLE_TIME_FUNCTIONS
+#define IMGUI_IMPL_WIN32_DISABLE_GAMEPAD
+#include "mingw_compat.h"
