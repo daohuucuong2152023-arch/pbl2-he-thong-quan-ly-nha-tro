@@ -15,19 +15,15 @@ private:
     QueueNode<T>* frontPtr;
     QueueNode<T>* rearPtr;
     int count;
-
+    Queue(const Queue<T>&) = delete;
+    Queue<T>& operator=(const Queue<T>&) = delete;
 public:
     Queue();
     ~Queue();
-
     void enqueue(const T& data);
-
     bool dequeue(T& result);
-
     void dequeue();
-
     bool front(T& result) const;
-
     int size() const;
     bool isEmpty() const;
 };

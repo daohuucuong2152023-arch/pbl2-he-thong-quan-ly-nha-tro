@@ -27,7 +27,7 @@ class Person : public Entity {
     string getSoDienThoai() const;
     void setSoDienThoai(const string& sdt);
 
-    // or từ 1 phần từ entity (getiD, díplay) vẫn để trống -> tự overrride
+    
     string getId() const override;
 };
 

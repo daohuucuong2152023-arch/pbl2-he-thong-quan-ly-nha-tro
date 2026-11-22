@@ -10,9 +10,6 @@
 
 using namespace std;
 
-// Dinh dang 1 dong trong tenant.txt:
-// maNguoiThue|hoTen|cccd|soDienThoai|maPhong|tienCoc|ngayCheckIn|trangThai
-
 inline void luuTenantFile(const DoublyLinkedList<Tenant>& ds, const string& tenFile) {
     ofstream fout(tenFile);
     if (!fout.is_open()) {
@@ -54,7 +51,7 @@ inline DoublyLinkedList<Tenant> docTenantFile(const string& tenFile) {
         getline(ss, trangThai, '|');
 
         Tenant t(ma, ten, cc, sdt, phong, stod(cocStr), ngay);
-        // Constructor luon dat "Dang o" -> khoi phuc lai trang thai da luu
+        
         if (trangThai == "Da tra phong") {
             t.checkOut();
         }

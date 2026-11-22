@@ -20,9 +20,7 @@ public:
                    double donGiaDien, double donGiaNuoc, string& loi);
     bool thanhToan(const string& maHD, string& loi);
     bool timHoaDon(const string& maHD, Invoice& kq) const;
-    bool layChiSoCu(const string& maPhong, double& dien, double& nuoc) const;
-    //double doanhThuThang(const string& thangNam) const;  
-    //double tongCongNo() const;                            
+    bool layChiSoCu(const string& maPhong, double& dien, double& nuoc) const;                          
     int demChuaThanhToan() const;
     template <class Func>
     void duyet(Func f) const { ds.traverseForward(f); }
@@ -82,20 +80,6 @@ inline bool InvoiceService::thanhToan(const string& maHD, string& loi) {
                 [](Invoice& x) { x.danhDauDaThanhToan(); });
     return true;
 }
-
-// inline double InvoiceService::doanhThuThang(const string& thangNam) const {
-//     double tong = 0;
-//     ds.traverseForward([&](const Invoice& i) {
-//         if (i.getThangNam() == thangNam && i.isDaThanhToan()) tong += i.tinhTongTien();
-//     });
-//     return tong;
-// }
-
-// inline double InvoiceService::tongCongNo() const {
-//     double tong = 0;
-//     ds.traverseForward([&](const Invoice& i) { if (!i.isDaThanhToan()) tong += i.tinhTongTien(); });
-//     return tong;
-// }
 
 inline int InvoiceService::demChuaThanhToan() const {
     int dem = 0;

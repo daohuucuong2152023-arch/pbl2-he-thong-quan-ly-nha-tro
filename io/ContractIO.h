@@ -10,12 +10,10 @@
 
 using namespace std;
 
-// Dinh dang 1 dong trong contract.txt:
-// maHopDong|maPhong|maNguoiThue|ngayBatDau|thoiHan|tienCoc|trangThai
 
 inline void luuContractFile(const DoublyLinkedList<Contract>& ds, const string& tenFile) {
     ofstream fout(tenFile);
-    fout << fixed << setprecision(2); // tranh in so dang khoa hoc (VD: 2.5e+06)
+    fout << fixed << setprecision(2); 
     if (!fout.is_open()) {
         cout << "Loi: khong mo duoc file " << tenFile << " de ghi!" << endl;
         return;
@@ -52,6 +50,7 @@ inline DoublyLinkedList<Contract> docContractFile(const string& tenFile) {
         getline(ss, trangThai, '|');
 
         Contract hd(maHD, maP, maNT, ngayBD, stoi(hanStr), stod(cocStr));
+        
         // Constructor luon dat trangThai = "Con hieu luc" -> khoi phuc lai
         // dung trang thai da luu neu hop dong nay da ket thuc
         if (trangThai == "Da ket thuc") {

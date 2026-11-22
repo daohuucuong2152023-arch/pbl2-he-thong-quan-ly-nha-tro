@@ -53,13 +53,12 @@ class Invoice : public Entity {
     void capNhatChiSoMoi(double dienMoi, double nuocMoi);
 
 
-    // or từ entity
+    
     string getId() const override;
     void display() const override;
 };
 
 
-// định nghĩa ở dưới 
 
 inline Invoice::Invoice()
       : chiSoDienCu(0), chiSoDienMoi(0),
@@ -81,7 +80,7 @@ inline Invoice::Invoice(string maHD, string maP, string thang,
 inline double Invoice::tinhTienDien() const { return (chiSoDienMoi - chiSoDienCu) * donGiaDien; }
 inline double Invoice::tinhTienNuoc() const { return (chiSoNuocMoi - chiSoNuocCu) * donGiaNuoc; }
 inline double Invoice::tinhTongTien() const { return giaPhong + tinhTienDien() + tinhTienNuoc(); }
- 
+
 inline string Invoice::getMaHoaDon() const { return maHoaDon; }
 inline string Invoice::getMaPhong() const { return maPhong; }
 inline string Invoice::getThangNam() const { return thangNam; }

@@ -61,7 +61,7 @@ inline bool ContractService::taoHopDong(const string& maHD, const string& maPhon
     if (t.getTrangThai() != "Dang o") { loi = "Nguoi thue da tra phong"; return false; }
     if (!t.getMaPhong().empty()) { loi = "Nguoi thue dang o phong " + t.getMaPhong(); return false; }
 
-    // Moi dieu kien da hop le -> thuc hien 3 thay doi cung luc
+    
     ds.insertBack(Contract(maHD, maPhong, maNT, ngayBD, thoiHan, tienCoc));
     phongSv.doiTrangThai(maPhong, "Dang thue", loi);
     khachSv.ganPhong(maNT, maPhong, tienCoc);

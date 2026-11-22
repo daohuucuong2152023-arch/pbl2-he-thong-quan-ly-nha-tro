@@ -10,9 +10,7 @@
 
 using namespace std;
 
-// Dinh dang 1 dong trong invoice.txt:
-// maHoaDon|maPhong|thangNam|chiSoDienCu|chiSoDienMoi|chiSoNuocCu|chiSoNuocMoi
-//   |donGiaDien|donGiaNuoc|giaPhong|daThanhToan(0 hoac 1)
+
 
 inline void luuInvoiceFile(const DoublyLinkedList<Invoice>& ds, const string& tenFile) {
     ofstream fout(tenFile);

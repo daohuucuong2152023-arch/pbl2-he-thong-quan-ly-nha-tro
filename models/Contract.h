@@ -35,12 +35,11 @@ class Contract : public Entity {
       void ketThuc(); // khi checkout thành công toàn bộ
       bool isConHieuLuc() const;
 
-      // or từ entity
+      
       string getId() const override;
       void display() const override;
 };
 
-// định nghĩa ở dưới
 
 inline Contract::Contract() : thoiHan(0), tienCoc(0), trangThai("Con hieu luc") {}
 
@@ -68,7 +67,7 @@ inline void Contract::display() const {
        << " | Phong: " << maPhong
        << " | Khach: " << maNguoiThue
        << " | Bat dau: " << ngayBatDau
-       << " | " << thoiHan << ngayBatDau
+       << " | Thoi han:" << thoiHan << " thang"
        << " | Coc: " << tienCoc << " VND"
        << " | " << trangThai << endl;
 }

@@ -10,18 +10,15 @@
 
 using namespace std;
 
-// Dinh dang 1 dong trong room.txt:
-// maPhong|dienTich|giaCoBan|trangThai
 
 inline void luuRoomFile(const DoublyLinkedList<Room>& ds, const string& tenFile) {
     ofstream fout(tenFile);
-    fout << fixed << setprecision(2); // tranh in so dang khoa hoc (VD: 2.5e+06)
+    fout << fixed << setprecision(2); 
     if (!fout.is_open()) {
         cout << "Loi: khong mo duoc file " << tenFile << " de ghi!" << endl;
         return;
     }
-    // Dung lambda co capture [&fout] -> can DoublyLinkedList::traverseForward
-    // ban template (da nang cap o phan truoc), khong dung duoc voi con tro ham thuan
+    
     ds.traverseForward([&fout](const Room& r) {
         fout << r.getMaPhong() << "|"
              << r.getDienTich() << "|"
@@ -35,7 +32,6 @@ inline DoublyLinkedList<Room> docRoomFile(const string& tenFile) {
     DoublyLinkedList<Room> ds;
     ifstream fin(tenFile);
     if (!fin.is_open()) {
-        // Chua co file (lan dau chay chuong trinh) -> tra ve danh sach rong, khong bao loi
         return ds;
     }
 

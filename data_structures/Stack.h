@@ -24,7 +24,8 @@ public:
     bool pop(T& result);
     void pop();
     bool top(T& result) const;
-
+    Stack(const Stack<T>&) = delete;
+    Stack<T>& operator=(const Stack<T>&) = delete;
     int size() const;
     bool isEmpty() const;
 };

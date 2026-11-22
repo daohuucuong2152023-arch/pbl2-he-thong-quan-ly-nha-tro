@@ -15,7 +15,7 @@ class Entity {
     virtual void display() const = 0;
 };
 
-// định nghĩa hàm destructor ở dưới
+
 inline Entity::~Entity() {}
 
 #endif
