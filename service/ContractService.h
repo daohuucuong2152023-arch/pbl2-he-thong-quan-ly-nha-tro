@@ -17,15 +17,12 @@ private:
 
 public:
     ContractService(DoublyLinkedList<Contract>& d, RoomService& p, TenantService& k);
-
     bool taoHopDong(const string& maHD, const string& maPhong, const string& maNT,
                     const string& ngayBD, int thoiHan, double tienCoc, string& loi);
     bool ketThucHopDong(const string& maHD, string& loi); 
-
     bool timHopDong(const string& maHD, Contract& kq) const;
     bool timHopDongHienTaiCuaPhong(const string& maPhong, Contract& kq) const;
     int demHopDongConHieuLuc() const;
-
     template <class Func>
     void duyet(Func f) const { ds.traverseForward(f); }
 };
@@ -34,7 +31,9 @@ inline ContractService::ContractService(DoublyLinkedList<Contract>& d, RoomServi
     : ds(d), phongSv(p), khachSv(k) {}
 
 inline bool ContractService::timHopDong(const string& maHD, Contract& kq) const {
-    return ds.findIf([&maHD](const Contract& c) { return c.getMaHopDong() == maHD; }, kq);
+    return ds.findIf([&maHD](const Contract& c) { 
+        return c.getMaHopDong() == maHD; 
+    }, kq);
 }
 
 inline bool ContractService::timHopDongHienTaiCuaPhong(const string& maPhong, Contract& kq) const {
@@ -48,7 +47,6 @@ inline bool ContractService::taoHopDong(const string& maHD, const string& maPhon
     if (maHD.empty())   { loi = "Ma hop dong khong duoc de trong"; return false; }
     if (thoiHan <= 0)   { loi = "Thoi han phai > 0"; return false; }
     if (tienCoc < 0)    { loi = "Tien coc khong duoc am"; return false; }
-
     Contract c;
     if (timHopDong(maHD, c)) { loi = "Ma hop dong da ton tai"; return false; }
 
@@ -63,7 +61,7 @@ inline bool ContractService::taoHopDong(const string& maHD, const string& maPhon
 
     
     ds.insertBack(Contract(maHD, maPhong, maNT, ngayBD, thoiHan, tienCoc));
-    phongSv.doiTrangThai(maPhong, "Dang thue", loi);
+    phongSv.doiTrangThai(maPhong, "Dang thue", loi); // private
     khachSv.ganPhong(maNT, maPhong, tienCoc);
     return true;
 }

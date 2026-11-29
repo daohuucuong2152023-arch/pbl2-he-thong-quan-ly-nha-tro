@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-// lớp cha trừu tượng 
+// lớp cha 
 
 class Entity {
   public:

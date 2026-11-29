@@ -30,7 +30,7 @@ public:
     Queue<Tenant> hangCho;
     DoublyLinkedList<Contract> dsHopDong;
     DoublyLinkedList<Invoice> dsHoaDon;
-
+    
     RoomService phong;
     TenantService khach;
     ContractService hopDong;
