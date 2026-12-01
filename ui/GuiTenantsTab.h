@@ -251,7 +251,7 @@ private:
 
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 
-        // --- Thêm khách ---
+        // Thêm khách
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Appearing);
         if (ImGui::BeginPopupModal("Thêm khách thuê mới", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -315,7 +315,7 @@ private:
             ImGui::EndPopup();
         }
 
-        // --- Xếp hàng chờ ---
+        // Xếp hàng chờ 
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Appearing);
         if (ImGui::BeginPopupModal("Xếp khách vào hàng chờ", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -378,7 +378,7 @@ private:
             ImGui::EndPopup();
         }
 
-        // --- Xóa khách ---
+        // Xóa khách
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         if (ImGui::BeginPopupModal("Xác nhận xóa khách thuê", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::Text("Xóa khách thuê %s?", deleteTarget.getMaNguoiThue().c_str());

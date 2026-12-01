@@ -12,9 +12,7 @@ using namespace std;
 
 namespace gui {
 
-// ---------------------------------------------------------------------------
-// Bo font dung chung (main.cpp nap font va gan vao day)
-// ---------------------------------------------------------------------------
+// Bo font dung chung 
 struct FontSet {
     ImFont* body  = nullptr;   // 17.5px - chuoi binh thuong
     ImFont* title = nullptr;   // 22px   - tieu de trang / modal
@@ -23,9 +21,8 @@ struct FontSet {
 };
 inline FontSet& fonts() { static FontSet f; return f; }
 
-// ---------------------------------------------------------------------------
 // Toast thong bao goc phai tren
-// ---------------------------------------------------------------------------
+
 struct ToastState {
     enum Kind { K_SUCCESS, K_ERROR, K_INFO };
     string message;
@@ -39,9 +36,7 @@ struct ToastState {
     void showInfo(const string& msg)    { message = msg; kind = K_INFO;    isError = false; timer = 3.5f; life = 3.5f; }
 };
 
-// ---------------------------------------------------------------------------
 // Bang mau: nen sang diu + sidebar xanh than + accent xanh duong
-// ---------------------------------------------------------------------------
 namespace colors {
     inline ImVec4 bgMain()       { return ImVec4(0.953f, 0.965f, 0.980f, 1.0f); } // #F3F6FA
     inline ImVec4 bgCard()       { return ImVec4(1.000f, 1.000f, 1.000f, 1.0f); } // #FFFFFF
@@ -90,6 +85,7 @@ inline void applyModernTheme() {
     s.FrameBorderSize   = 1.0f;
     s.PopupBorderSize   = 1.0f;
     s.WindowTitleAlign  = ImVec2(0.0f, 0.5f);
+    s.WindowMenuButtonPosition = ImGuiDir_None;
 
     ImVec4* c = s.Colors;
     c[ImGuiCol_WindowBg]             = colors::bgMain();
@@ -136,9 +132,7 @@ inline void applyModernTheme() {
     c[ImGuiCol_ModalWindowDimBg]     = ImVec4(0.059f, 0.090f, 0.165f, 0.45f);
 }
 
-// ---------------------------------------------------------------------------
 // Dinh dang so / chuoi
-// ---------------------------------------------------------------------------
 inline string formatMoney(double val) {
     long long n = (long long)llround(val);
     bool neg = n < 0;
@@ -194,9 +188,8 @@ inline bool hasPipe(const string& s) {
     return s.find('|') != string::npos;
 }
 
-// ---------------------------------------------------------------------------
 // Nhan hien thi tieng Viet cho cac trang thai luu trong file (dang ASCII)
-// ---------------------------------------------------------------------------
+
 inline const char* statusLabel(const string& st) {
     if (st == "Trong")           return "Trống";
     if (st == "Dang thue")       return "Đang thuê";
@@ -254,9 +247,9 @@ inline void drawStatusBadge(const string& status) {
     ImGui::PopStyleColor(4);
 }
 
-// ---------------------------------------------------------------------------
+
 // Nut bam
-// ---------------------------------------------------------------------------
+
 inline bool drawSecondaryButton(const char* label, const ImVec2& size = ImVec2(0, 0)) {
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.941f, 0.957f, 0.976f, 1.0f));
     ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.878f, 0.906f, 0.949f, 1.0f));
@@ -300,9 +293,8 @@ inline bool drawDangerButton(const char* label, const ImVec2& size = ImVec2(0, 0
     return clicked;
 }
 
-// ---------------------------------------------------------------------------
 // Card / tieu de / trang thai rong
-// ---------------------------------------------------------------------------
+
 inline bool beginCard(const char* id, const ImVec2& size = ImVec2(0, 0), float pad = 16.0f,
                        ImGuiWindowFlags extraFlags = ImGuiWindowFlags_None) {
     ImGui::PushStyleColor(ImGuiCol_ChildBg, colors::bgCard());
@@ -404,9 +396,48 @@ inline ImGuiTableFlags tableFlags() {
            ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp;
 }
 
-// ---------------------------------------------------------------------------
+
+inline bool inputNumber(const char* id, double* v, const char* fmt = "%.0f") {
+    return ImGui::InputScalar(id, ImGuiDataType_Double, v, NULL, NULL, fmt);
+}
+
+
+inline void kvRow(const char* label, const char* value, ImVec4 valueColor,
+                  float labelWidth = 150.0f, bool bold = false) {
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextColored(colors::textMuted(), "%s", label);
+    ImGui::SameLine(labelWidth);
+    if (bold && fonts().title) ImGui::PushFont(fonts().title);
+    ImGui::TextColored(valueColor, "%s", value);
+    if (bold && fonts().title) ImGui::PopFont();
+}
+
+inline void kvRow(const char* label, const char* value, float labelWidth = 150.0f) {
+    kvRow(label, value, colors::textMain(), labelWidth, false);
+}
+
+
+inline bool beginModal(const char* title) {
+    bool open = ImGui::BeginPopupModal(title, nullptr,
+        ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize);
+    if (open) {
+        if (fonts().title) ImGui::PushFont(fonts().title);
+        ImGui::TextColored(colors::textMain(), "%s", title);
+        if (fonts().title) ImGui::PopFont();
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::Spacing();
+    }
+    return open;
+}
+
+inline void endModal() {
+    ImGui::EndPopup();
+}
+
+
 // Toast
-// ---------------------------------------------------------------------------
+
 inline void drawToastBanner(ToastState& toast, float dt) {
     if (toast.timer <= 0.0f || toast.message.empty()) return;
     toast.timer -= dt;

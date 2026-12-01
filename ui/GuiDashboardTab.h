@@ -77,7 +77,7 @@ public:
 
         ImGui::Spacing();
 
-        // --- Tinh trang phong + hanh dong nhanh ---
+        //Tinh trang phong + hanh dong nhanh 
         if (ImGui::BeginTable("##DashMid", 2, ImGuiTableFlags_SizingStretchProp)) {
             ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.25f);
             ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.0f);
@@ -140,7 +140,7 @@ public:
 
         ImGui::Spacing();
 
-        // --- Hop dong sap het han + hang cho ---
+        //Hop dong sap het han + hang cho
         if (ImGui::BeginTable("##DashBottom", 2, ImGuiTableFlags_SizingStretchProp)) {
             ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.25f);
             ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.0f);

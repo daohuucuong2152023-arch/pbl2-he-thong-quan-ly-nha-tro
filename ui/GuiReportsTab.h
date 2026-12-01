@@ -76,7 +76,7 @@ private:
 
         ImGui::Dummy(ImVec2(availW, availH + 26.0f));
 
-        // Chu thich
+        //Phan chu thich
         ImGui::TextColored(gui::colors::textFaint(), "Cao nhất: %s",
                            gui::formatMoney(maxV).c_str());
     }
@@ -141,7 +141,7 @@ public:
         double tiLe = db.thongKe.tiLeLapDay();
         double congNo = db.thongKe.tongCongNo();
 
-        // --- 4 the KPI ---
+        //4 the KPI
         if (ImGui::BeginTable("##KpiGrid", 4, ImGuiTableFlags_SizingStretchSame)) {
             ImGui::TableNextRow();
 
@@ -174,7 +174,7 @@ public:
 
         ImGui::Spacing();
 
-        // --- Bieu do doanh thu nam ---
+        //Bieu do doanh thu nam 
         if (gui::beginCard("##RevChartCard", ImVec2(0, 252), 16.0f,
                           ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse)) {
             ImGui::TextColored(gui::colors::textMain(), "Doanh thu theo tháng");
@@ -193,7 +193,7 @@ public:
 
         ImGui::Spacing();
 
-        // --- Chi tiet thang ---
+        //Chi tiet thang
         if (gui::beginCard("##RevMonthCard", ImVec2(0, 0), 16.0f)) {
             ImGui::TextColored(gui::colors::textMain(), "Chi tiết theo tháng");
             ImGui::SetNextItemWidth(130);
@@ -209,7 +209,7 @@ public:
 
         ImGui::Spacing();
 
-        // --- Bang cong no ---
+        //Bang cong no
         if (gui::beginCard("##UnpaidCard", ImVec2(0, 0), 16.0f)) {
             ImGui::TextColored(gui::colors::textMain(), "Hóa đơn chưa thanh toán");
             ImGui::Spacing();

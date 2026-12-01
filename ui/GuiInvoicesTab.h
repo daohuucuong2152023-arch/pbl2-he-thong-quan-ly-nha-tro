@@ -114,14 +114,14 @@ public:
                 ImGuiTableFlags flags = gui::tableFlags();
                 if (ImGui::BeginTable("InvoicesTable", 8, flags)) {
                     ImGui::TableSetupScrollFreeze(0, 1);
-                    ImGui::TableSetupColumn("Mã HĐN", ImGuiTableColumnFlags_WidthFixed, 80.0f);
-                    ImGui::TableSetupColumn("Phòng", ImGuiTableColumnFlags_WidthFixed, 60.0f);
-                    ImGui::TableSetupColumn("Tháng", ImGuiTableColumnFlags_WidthFixed, 72.0f);
-                    ImGui::TableSetupColumn("Điện", ImGuiTableColumnFlags_WidthFixed, 98.0f);
-                    ImGui::TableSetupColumn("Nước", ImGuiTableColumnFlags_WidthFixed, 88.0f);
-                    ImGui::TableSetupColumn("Tổng tiền", ImGuiTableColumnFlags_WidthFixed, 110.0f);
-                    ImGui::TableSetupColumn("Trạng thái", ImGuiTableColumnFlags_WidthFixed, 122.0f);
-                    ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 196.0f);
+                    ImGui::TableSetupColumn("Mã HĐN", ImGuiTableColumnFlags_WidthFixed, 74.0f);
+                    ImGui::TableSetupColumn("Phòng", ImGuiTableColumnFlags_WidthFixed, 52.0f);
+                    ImGui::TableSetupColumn("Tháng", ImGuiTableColumnFlags_WidthFixed, 66.0f);
+                    ImGui::TableSetupColumn("Điện", ImGuiTableColumnFlags_WidthFixed, 86.0f);
+                    ImGui::TableSetupColumn("Nước", ImGuiTableColumnFlags_WidthFixed, 76.0f);
+                    ImGui::TableSetupColumn("Tổng tiền", ImGuiTableColumnFlags_WidthFixed, 100.0f);
+                    ImGui::TableSetupColumn("Trạng thái", ImGuiTableColumnFlags_WidthFixed, 112.0f);
+                    ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.0f);
                     ImGui::TableHeadersRow();
 
                     db.hoaDon.duyet([&](const Invoice& inv) {
@@ -196,23 +196,38 @@ private:
 
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 
-        // --- Lập hóa đơn ---
+        // ------------------------------------------------------------------
+        // Modal LẬP HÓA ĐƠN
+        // ------------------------------------------------------------------
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(520, 0), ImGuiCond_Appearing);
-        if (ImGui::BeginPopupModal("Lập hóa đơn điện nước", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        ImGui::SetNextWindowSize(ImVec2(560, 0), ImGuiCond_Appearing);
+        if (gui::beginModal("Lập hóa đơn điện nước")) {
             DoublyLinkedList<Room> dsPhongDangThue;
             db.phong.duyetTheoMa([&](const Room& r) {
                 if (r.getTrangThai() == "Dang thue") dsPhongDangThue.insertBack(r);
             });
 
-            ImGui::TextColored(gui::colors::textMuted(), "Mã hóa đơn (VD: HDN006)");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputText("##AddMaHDN", addMaHD, sizeof(addMaHD));
+            // --- Thông tin chung: mã + tháng cạnh nhau, phòng riêng ---
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(10, 7));
+
+            if (ImGui::BeginTable("##InfoGrid", 2, ImGuiTableFlags_SizingStretchSame)) {
+                ImGui::TableNextRow();
+                ImGui::TableSetColumnIndex(0);
+                ImGui::TextColored(gui::colors::textMain(), "Mã hóa đơn");
+                ImGui::SetNextItemWidth(-1);
+                ImGui::InputTextWithHint("##AddMaHDN", "VD: HDN006", addMaHD, sizeof(addMaHD));
+
+                ImGui::TableSetColumnIndex(1);
+                ImGui::TextColored(gui::colors::textMain(), "Tháng / Năm");
+                ImGui::SetNextItemWidth(-1);
+                ImGui::InputTextWithHint("##AddThang", "YYYY-MM", addThang, sizeof(addThang));
+                ImGui::EndTable();
+            }
 
             string chosenMaPhong;
             double giaPhong = 0.0;
             ImGui::Spacing();
-            ImGui::TextColored(gui::colors::textMuted(), "Phòng đang thuê");
+            ImGui::TextColored(gui::colors::textMain(), "Phòng đang thuê");
             if (dsPhongDangThue.isEmpty()) {
                 ImGui::TextColored(gui::colors::danger(), "Chưa có phòng nào đang được thuê.");
             } else {
@@ -248,44 +263,51 @@ private:
                     ImGui::EndCombo();
                 }
             }
-
-            ImGui::Spacing();
-            ImGui::TextColored(gui::colors::textMuted(), "Tháng / Năm (YYYY-MM)");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputText("##AddThang", addThang, sizeof(addThang));
+            ImGui::PopStyleVar();
 
             ImGui::Spacing();
             ImGui::Separator();
             ImGui::Spacing();
 
-            ImGui::Columns(2, "##MeterCols", false);
+            // --- Chỉ số điện nước: bang 3 cot de thang hang, khong bi lech ---
+            ImGuiTableFlags mf = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoBordersInBody;
+            if (ImGui::BeginTable("##MeterGrid", 3, mf)) {
+                ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 108.0f);
+                ImGui::TableSetupColumn("Điện", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+                ImGui::TableSetupColumn("Nước", ImGuiTableColumnFlags_WidthStretch, 1.0f);
 
-            ImGui::TextColored(gui::colors::primary(), "Điện");
-            ImGui::TextColored(gui::colors::textMuted(), "Chỉ số cũ");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputDouble("##DienCu", &addDienCu, 1.0, 10.0, "%.0f");
-            ImGui::TextColored(gui::colors::textMuted(), "Chỉ số mới");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputDouble("##DienMoi", &addDienMoi, 1.0, 10.0, "%.0f");
-            ImGui::TextColored(gui::colors::textMuted(), "Đơn giá (đ/kWh)");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputDouble("##GiaDien", &addGiaDien, 500.0, 1000.0, "%.0f");
+                // Header
+                ImGui::TableNextRow();
+                ImGui::TableSetColumnIndex(1);
+                ImGui::TextColored(gui::colors::primary(), "Điện");
+                ImGui::TableSetColumnIndex(2);
+                ImGui::TextColored(gui::colors::info(), "Nước");
 
-            ImGui::NextColumn();
+                const char* rowLabels[3] = { "Chỉ số cũ", "Chỉ số mới", "Đơn giá" };
+                for (int row = 0; row < 3; row++) {
+                    ImGui::TableNextRow(0, 36.0f);
 
-            ImGui::TextColored(gui::colors::info(), "Nước");
-            ImGui::TextColored(gui::colors::textMuted(), "Chỉ số cũ");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputDouble("##NuocCu", &addNuocCu, 1.0, 5.0, "%.0f");
-            ImGui::TextColored(gui::colors::textMuted(), "Chỉ số mới");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputDouble("##NuocMoi", &addNuocMoi, 1.0, 5.0, "%.0f");
-            ImGui::TextColored(gui::colors::textMuted(), "Đơn giá (đ/m³)");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputDouble("##GiaNuoc", &addGiaNuoc, 1000.0, 5000.0, "%.0f");
+                    ImGui::TableSetColumnIndex(0);
+                    ImGui::AlignTextToFramePadding();
+                    ImGui::TextColored(gui::colors::textMuted(), "%s", rowLabels[row]);
 
-            ImGui::Columns(1);
+                    ImGui::TableSetColumnIndex(1);
+                    ImGui::SetNextItemWidth(-1);
+                    if (row == 0)      gui::inputNumber("##DienCu", &addDienCu);
+                    else if (row == 1) gui::inputNumber("##DienMoi", &addDienMoi);
+                    else               gui::inputNumber("##GiaDien", &addGiaDien);
 
+                    ImGui::TableSetColumnIndex(2);
+                    ImGui::SetNextItemWidth(-1);
+                    if (row == 0)      gui::inputNumber("##NuocCu", &addNuocCu);
+                    else if (row == 1) gui::inputNumber("##NuocMoi", &addNuocMoi);
+                    else               gui::inputNumber("##GiaNuoc", &addGiaNuoc);
+                }
+
+                ImGui::EndTable();
+            }
+
+            // --- Tạm tính ---
             ImGui::Spacing();
             ImGui::Separator();
             ImGui::Spacing();
@@ -294,22 +316,20 @@ private:
             double tienNuoc = (addNuocMoi >= addNuocCu) ? (addNuocMoi - addNuocCu) * addGiaNuoc : 0.0;
             double tong = giaPhong + tienDien + tienNuoc;
 
-            ImGui::TextColored(gui::colors::textMuted(), "Phòng");
-            ImGui::SameLine(110);
-            ImGui::TextUnformatted(gui::formatMoney(giaPhong).c_str());
-            ImGui::TextColored(gui::colors::textMuted(), "Điện");
-            ImGui::SameLine(110);
-            ImGui::TextUnformatted(gui::formatMoney(tienDien).c_str());
-            ImGui::TextColored(gui::colors::textMuted(), "Nước");
-            ImGui::SameLine(110);
-            ImGui::TextUnformatted(gui::formatMoney(tienNuoc).c_str());
+            char bufGiaPhong[64], bufDien[64], bufNuoc[64], bufTong[64];
+            snprintf(bufGiaPhong, sizeof(bufGiaPhong), "%s", gui::formatMoney(giaPhong).c_str());
+            snprintf(bufDien, sizeof(bufDien), "%s", gui::formatMoney(tienDien).c_str());
+            snprintf(bufNuoc, sizeof(bufNuoc), "%s", gui::formatMoney(tienNuoc).c_str());
+            snprintf(bufTong, sizeof(bufTong), "%s", gui::formatMoney(tong).c_str());
+
+            gui::kvRow("Tiền phòng", bufGiaPhong, 130.0f);
+            gui::kvRow("Tiền điện", bufDien, 130.0f);
+            gui::kvRow("Tiền nước", bufNuoc, 130.0f);
 
             ImGui::Spacing();
-            ImGui::TextColored(gui::colors::textMuted(), "Tổng hóa đơn");
-            ImGui::SameLine(110);
-            if (gui::fonts().title) ImGui::PushFont(gui::fonts().title);
-            ImGui::TextColored(gui::colors::primary(), "%s", gui::formatMoney(tong).c_str());
-            if (gui::fonts().title) ImGui::PopFont();
+            ImGui::Separator();
+            ImGui::Spacing();
+            gui::kvRow("Tổng hóa đơn", bufTong, gui::colors::primary(), 130.0f, true);
 
             if (!addErr.empty()) {
                 ImGui::Spacing();
@@ -350,10 +370,13 @@ private:
             ImGui::EndPopup();
         }
 
-        // --- Chi tiết hóa đơn ---
+        // ------------------------------------------------------------------
+        // Modal CHI TIẾT HÓA ĐƠN
+        // ------------------------------------------------------------------
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(450, 0), ImGuiCond_Appearing);
-        if (ImGui::BeginPopupModal("Chi tiết hóa đơn", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        ImGui::SetNextWindowSize(ImVec2(470, 0), ImGuiCond_Appearing);
+        if (gui::beginModal("Chi tiết hóa đơn")) {
+            // Tiêu đề: mã + trạng thái
             if (gui::fonts().title) ImGui::PushFont(gui::fonts().title);
             ImGui::TextUnformatted(detailTarget.getMaHoaDon().c_str());
             if (gui::fonts().title) ImGui::PopFont();
@@ -363,40 +386,54 @@ private:
             ImGui::Spacing();
             ImGui::TextColored(gui::colors::textMuted(), "Phòng %s  ·  Tháng %s",
                                detailTarget.getMaPhong().c_str(), detailTarget.getThangNam().c_str());
-            ImGui::Separator();
-            ImGui::Spacing();
-
-            ImGui::TextColored(gui::colors::textMuted(), "Tiền phòng");
-            ImGui::SameLine(150);
-            ImGui::TextUnformatted(gui::formatMoney(detailTarget.getGiaPhong()).c_str());
-
-            ImGui::Spacing();
-            ImGui::TextColored(gui::colors::primary(), "Điện");
-            ImGui::TextColored(gui::colors::textMuted(), "%.0f → %.0f  (%.0f kWh × %.0f đ)",
-                               detailTarget.getChiSoDienCu(), detailTarget.getChiSoDienMoi(),
-                               detailTarget.getChiSoDienMoi() - detailTarget.getChiSoDienCu(),
-                               detailTarget.getDonGiaDien());
-            ImGui::SameLine(150);
-            ImGui::TextUnformatted(gui::formatMoney(detailTarget.tinhTienDien()).c_str());
-
-            ImGui::Spacing();
-            ImGui::TextColored(gui::colors::info(), "Nước");
-            ImGui::TextColored(gui::colors::textMuted(), "%.0f → %.0f  (%.0f m³ × %.0f đ)",
-                               detailTarget.getChiSoNuocCu(), detailTarget.getChiSoNuocMoi(),
-                               detailTarget.getChiSoNuocMoi() - detailTarget.getChiSoNuocCu(),
-                               detailTarget.getDonGiaNuoc());
-            ImGui::SameLine(150);
-            ImGui::TextUnformatted(gui::formatMoney(detailTarget.tinhTienNuoc()).c_str());
-
             ImGui::Spacing();
             ImGui::Separator();
             ImGui::Spacing();
-            ImGui::TextColored(gui::colors::textMuted(), "Tổng cộng");
-            ImGui::SameLine(150);
-            if (gui::fonts().title) ImGui::PushFont(gui::fonts().title);
-            ImGui::TextColored(gui::colors::primary(), "%s",
-                               gui::formatMoney(detailTarget.tinhTongTien()).c_str());
-            if (gui::fonts().title) ImGui::PopFont();
+
+            const float LW = 160.0f;
+
+            // Tiền phòng
+            char b1[64];
+            snprintf(b1, sizeof(b1), "%s", gui::formatMoney(detailTarget.getGiaPhong()).c_str());
+            gui::kvRow("Tiền phòng", b1, LW);
+
+            ImGui::Spacing();
+
+            // Điện: số tiền ở dòng 1, cách tính ở dòng 2 (không bao giờ đè nhau)
+            char b2[64], sub2[128];
+            snprintf(b2, sizeof(b2), "%s", gui::formatMoney(detailTarget.tinhTienDien()).c_str());
+            snprintf(sub2, sizeof(sub2), "%.0f → %.0f  ·  %.0f kWh × %s đ",
+                     detailTarget.getChiSoDienCu(), detailTarget.getChiSoDienMoi(),
+                     detailTarget.getChiSoDienMoi() - detailTarget.getChiSoDienCu(),
+                     gui::formatMoneyPlain(detailTarget.getDonGiaDien()).c_str());
+            gui::kvRow("Điện", b2, gui::colors::primary(), LW);
+            ImGui::SetCursorPosX(ImGui::GetCursorPosX() + LW);
+            if (gui::fonts().tiny) ImGui::PushFont(gui::fonts().tiny);
+            ImGui::TextColored(gui::colors::textFaint(), "%s", sub2);
+            if (gui::fonts().tiny) ImGui::PopFont();
+
+            ImGui::Spacing();
+
+            // Nước
+            char b3[64], sub3[128];
+            snprintf(b3, sizeof(b3), "%s", gui::formatMoney(detailTarget.tinhTienNuoc()).c_str());
+            snprintf(sub3, sizeof(sub3), "%.0f → %.0f  ·  %.0f m³ × %s đ",
+                     detailTarget.getChiSoNuocCu(), detailTarget.getChiSoNuocMoi(),
+                     detailTarget.getChiSoNuocMoi() - detailTarget.getChiSoNuocCu(),
+                     gui::formatMoneyPlain(detailTarget.getDonGiaNuoc()).c_str());
+            gui::kvRow("Nước", b3, gui::colors::info(), LW);
+            ImGui::SetCursorPosX(ImGui::GetCursorPosX() + LW);
+            if (gui::fonts().tiny) ImGui::PushFont(gui::fonts().tiny);
+            ImGui::TextColored(gui::colors::textFaint(), "%s", sub3);
+            if (gui::fonts().tiny) ImGui::PopFont();
+
+            ImGui::Spacing();
+            ImGui::Separator();
+            ImGui::Spacing();
+
+            char b4[64];
+            snprintf(b4, sizeof(b4), "%s", gui::formatMoney(detailTarget.tinhTongTien()).c_str());
+            gui::kvRow("Tổng cộng", b4, gui::colors::primary(), LW, true);
 
             ImGui::Spacing();
             ImGui::Separator();

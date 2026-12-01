@@ -184,7 +184,6 @@ private:
             ImGui::SetNextItemWidth(-1);
             ImGui::InputText("##AddMaHD", addMaHD, sizeof(addMaHD));
 
-            // Chọn phòng trống
             string chosenMaPhong;
             double suggestedPrice = 0;
             ImGui::Spacing();
@@ -316,7 +315,6 @@ private:
             ImGui::EndPopup();
         }
 
-        // --- Kết thúc hợp đồng ---
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         if (ImGui::BeginPopupModal("Xác nhận kết thúc hợp đồng", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::Text("Kết thúc hợp đồng %s?", endTarget.getMaHopDong().c_str());

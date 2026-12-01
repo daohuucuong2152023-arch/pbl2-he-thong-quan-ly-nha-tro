@@ -19,7 +19,7 @@ private:
     DuLieu& db;
     ImFont* titleFont = nullptr;
 
-    // Đăng nhập: admin/123456, tối đa 3 lần như bản console
+    // Đăng nhập admin/123456
     bool loggedIn = false;
     int attempts = 0;
     static const int MAX_ATTEMPTS = 3;
@@ -28,7 +28,7 @@ private:
     string loginErr;
     bool exitRequested = false;
 
-    int activeTab = 0; // 0: Tổng quan, 1: Phòng, 2: Khách, 3: Hợp đồng, 4: Hóa đơn, 5: Thống kê
+    int activeTab = 0; 
     gui::ToastState toast;
 
     GuiDashboardTab dashboardTab;
@@ -74,13 +74,13 @@ private:
         {
             ImVec2 cardSize(430, 0);
             ImGui::SetCursorPos(ImVec2((vp->WorkSize.x - cardSize.x) * 0.5f,
-                                       (vp->WorkSize.y - 398.0f) * 0.5f));
+                                       (vp->WorkSize.y - 436.0f) * 0.5f));
 
             ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 14.0f);
             ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(32, 30));
             ImGui::PushStyleColor(ImGuiCol_ChildBg, gui::colors::bgCard());
             ImGui::PushStyleColor(ImGuiCol_Border, gui::colors::border());
-            ImGui::BeginChild("##LoginCard", ImVec2(cardSize.x, 398), true,
+            ImGui::BeginChild("##LoginCard", ImVec2(cardSize.x, 436), true,
                               ImGuiWindowFlags_NoScrollbar);
             {
                 if (gui::fonts().big) ImGui::PushFont(gui::fonts().big);

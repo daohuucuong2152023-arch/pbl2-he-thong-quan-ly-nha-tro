@@ -14,14 +14,14 @@ private:
     char searchBuf[64] = "";
     int statusFilter = 0; // 0: Tất cả, 1: Trống, 2: Đang thuê, 3: Đang sửa chữa
 
-    // Modal: Thêm
+    //Modal: Thêm
     bool triggerAdd = false;
     char addMa[32] = "";
     double addDienTich = 20.0;
     double addGia = 2000000.0;
     string addErr;
 
-    // Modal: Sửa
+    //Modal: Sửa
     bool triggerEdit = false;
     Room editTarget;
     double editDienTich = 0;
@@ -29,11 +29,11 @@ private:
     int editStatusIdx = 0;
     string editErr;
 
-    // Modal: Chi tiết
+    //Modal: Chi tiết
     bool triggerDetail = false;
     Room detailTarget;
 
-    // Modal: Xóa
+    //Modal: Xóa
     bool triggerDelete = false;
     Room deleteTarget;
 
@@ -243,7 +243,7 @@ private:
 
         ImVec2 center = ImGui::GetMainViewport()->GetCenter();
 
-        // --- Thêm phòng ---
+        // Thêm phòng
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         ImGui::SetNextWindowSize(ImVec2(430, 0), ImGuiCond_Appearing);
         if (ImGui::BeginPopupModal("Thêm phòng mới", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -295,7 +295,7 @@ private:
             ImGui::EndPopup();
         }
 
-        // --- Sửa phòng ---
+        //Sửa phòng 
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Appearing);
         if (ImGui::BeginPopupModal("Cập nhật thông tin phòng", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -367,7 +367,7 @@ private:
             ImGui::EndPopup();
         }
 
-        // --- Chi tiết phòng ---
+        //Chi tiết phòng 
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         ImGui::SetNextWindowSize(ImVec2(470, 0), ImGuiCond_Appearing);
         if (ImGui::BeginPopupModal("Chi tiết phòng", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -425,7 +425,7 @@ private:
             ImGui::EndPopup();
         }
 
-        // --- Xóa phòng ---
+        // Xóa phòng
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         if (ImGui::BeginPopupModal("Xác nhận xóa phòng", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::Text("Xóa phòng %s?", deleteTarget.getMaPhong().c_str());
