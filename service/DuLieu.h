@@ -5,6 +5,7 @@
 #include "../data_structures/BST.h"
 #include "../data_structures/DoublyLinkedList.h"
 #include "../data_structures/Queue.h"
+#include "../data_structures/Stack.h"
 #include "../models/Room.h"
 #include "../models/Tenant.h"
 #include "../models/Contract.h"
@@ -19,6 +20,7 @@
 #include "ContractService.h"
 #include "InvoiceService.h"
 #include "ThongKeService.h"
+#include "UndoService.h"
 
 using namespace std;
 
@@ -30,12 +32,14 @@ public:
     Queue<Tenant> hangCho;
     DoublyLinkedList<Contract> dsHopDong;
     DoublyLinkedList<Invoice> dsHoaDon;
+    Stack<RoomHistory> lichSuPhong;
     
     RoomService phong;
     TenantService khach;
     ContractService hopDong;
     InvoiceService hoaDon;
     ThongKeService thongKe;
+    UndoService undo;
 
     DuLieu();
     DuLieu(const DuLieu&) = delete;
@@ -50,7 +54,8 @@ inline DuLieu::DuLieu()
       khach(dsKhach, hangCho),
       hopDong(dsHopDong, phong, khach),
       hoaDon(dsHoaDon, phong),
-      thongKe(dsPhong, dsHoaDon) {}
+      thongKe(dsPhong, dsHoaDon),
+      undo(lichSuPhong, phong) {}
 
 inline void DuLieu::docTatCa() {
     dsPhong = docRoomFile("data/room.txt");

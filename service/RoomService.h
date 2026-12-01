@@ -9,9 +9,11 @@
 using namespace std;
 
 class ContractService;
+class UndoService;
 
 class RoomService {
     friend class ContractService;
+    friend class UndoService;
 private:
     DoublyLinkedList<Room>& ds;
     BST& cay;

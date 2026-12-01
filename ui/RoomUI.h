@@ -25,6 +25,7 @@ private:
         Room moi(ma, dienTich, giaCoBan, "Trong");
         string loi;
         if (db.phong.themPhong(moi, loi)) {
+            db.undo.ghiNhanThem(moi);
             db.luuTatCa();
             cout << "Da them phong:" << endl;
             moi.display();
@@ -71,6 +72,7 @@ private:
             if (!ok) cout << "Loi: " << loi << endl;
         }
 
+        db.undo.ghiNhanSua(r);
         db.luuTatCa();
         Room moi;
         db.phong.timPhong(ma, moi);
@@ -96,6 +98,7 @@ private:
         if (ui::confirm("Ban co chac muon xoa phong " + ma + "?")) {
             string loi;
             if (db.phong.xoaPhong(ma, loi)) {
+                db.undo.ghiNhanXoa(r);
                 db.luuTatCa();
                 cout << "Da xoa phong " << ma << endl;
             } else {
@@ -150,6 +153,28 @@ private:
         ui::pause();
     }
 
+    void hoanTac() {
+        RoomHistory ganNhat;
+        if (!db.undo.xemGanNhat(ganNhat)) {
+            cout << "Chua co thao tac nao de hoan tac." << endl;
+            ui::pause();
+            return;
+        }
+        cout << "Thao tac gan nhat: " << ganNhat.loai << " phong " << ganNhat.duLieu.getMaPhong() << endl;
+        if (ui::confirm("Ban co muon hoan tac thao tac nay?")) {
+            string moTa, loi;
+            if (db.undo.hoanTac(moTa, loi)) {
+                db.luuTatCa();
+                cout << moTa << endl;
+            } else {
+                cout << "Loi: " << loi << endl;
+            }
+        } else {
+            cout << "Da huy." << endl;
+        }
+        ui::pause();
+    }
+
 public:
     explicit RoomMenu(DuLieu& d) : db(d) {}
 
@@ -164,6 +189,7 @@ public:
             cout << "4. Tim phong theo ma" << endl;
             cout << "5. Xem danh sach (theo ma tang dan)" << endl;
             cout << "6. Xem phong trong" << endl;
+            cout << "7. Hoan tac thao tac gan nhat (" << db.undo.soThaoTac() << ")" << endl;
             cout << "0. Quay lai" << endl;
             chon = ui::readInt("Chon: ");
 
@@ -174,6 +200,7 @@ public:
                 case 4: tim(); break;
                 case 5: xemTatCa(); break;
                 case 6: xemTrong(); break;
+                case 7: hoanTac(); break;
                 case 0: break;
                 default:
                     cout << "Lua chon khong hop le!" << endl;
