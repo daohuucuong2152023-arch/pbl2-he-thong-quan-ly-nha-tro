@@ -200,7 +200,7 @@ private:
         // Modal LẬP HÓA ĐƠN
         // ------------------------------------------------------------------
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(560, 0), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(560, 0), ImGuiCond_Always);
         if (gui::beginModal("Lập hóa đơn điện nước")) {
             DoublyLinkedList<Room> dsPhongDangThue;
             db.phong.duyetTheoMa([&](const Room& r) {
@@ -374,7 +374,7 @@ private:
         // Modal CHI TIẾT HÓA ĐƠN
         // ------------------------------------------------------------------
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(470, 0), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(470, 0), ImGuiCond_Always);
         if (gui::beginModal("Chi tiết hóa đơn")) {
             // Tiêu đề: mã + trạng thái
             if (gui::fonts().title) ImGui::PushFont(gui::fonts().title);

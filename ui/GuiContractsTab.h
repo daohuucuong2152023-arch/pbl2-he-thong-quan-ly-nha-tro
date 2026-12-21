@@ -166,7 +166,7 @@ private:
 
         // --- Lập hợp đồng ---
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(490, 0), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(490, 0), ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Lập hợp đồng thuê mới", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             DoublyLinkedList<Room> dsPhongTrong;
             db.phong.duyetTheoMa([&](const Room& r) {
@@ -269,11 +269,17 @@ private:
 
             ImGui::Spacing();
             ImGui::TextColored(gui::colors::textMuted(), "Tiền cọc (đồng)");
-            ImGui::SetNextItemWidth(-1);
-            ImGui::InputDouble("##AddCoc", &addTienCoc, 100000.0, 500000.0, "%.0f");
             if (suggestedPrice > 0) {
+                float btnW = 140.0f;
+                float textW = ImGui::CalcTextSize("Theo giá phòng").x + ImGui::GetStyle().FramePadding.x * 2.0f + 8.0f;
+                if (textW > btnW) btnW = textW;
+                ImGui::SetNextItemWidth(-(btnW + ImGui::GetStyle().ItemSpacing.x));
+                ImGui::InputDouble("##AddCoc", &addTienCoc, 100000.0, 500000.0, "%.0f");
                 ImGui::SameLine();
-                if (gui::drawSecondaryButton("Theo giá phòng", ImVec2(140, 0))) addTienCoc = suggestedPrice;
+                if (gui::drawSecondaryButton("Theo giá phòng", ImVec2(btnW, 0))) addTienCoc = suggestedPrice;
+            } else {
+                ImGui::SetNextItemWidth(-1);
+                ImGui::InputDouble("##AddCoc", &addTienCoc, 100000.0, 500000.0, "%.0f");
             }
 
             if (!addErr.empty()) {

@@ -253,7 +253,7 @@ private:
 
         // Thêm khách
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Thêm khách thuê mới", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::TextColored(gui::colors::textMuted(), "Mã người thuê (VD: TN006)");
             ImGui::SetNextItemWidth(-1);
@@ -317,7 +317,7 @@ private:
 
         // Xếp hàng chờ 
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Xếp khách vào hàng chờ", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::TextColored(gui::colors::textFaint(), "Khách sẽ được đưa vào cuối hàng đợi FIFO.");
             ImGui::Spacing();

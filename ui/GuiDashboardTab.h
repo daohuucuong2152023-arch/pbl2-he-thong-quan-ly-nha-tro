@@ -208,10 +208,17 @@ public:
                 if (db.khach.soNguoiCho() == 0) {
                     gui::drawEmptyState("Hàng chờ đang trống", nullptr);
                 } else {
-                    int i = 0;
+                    // Rut ra danh sach tam roi nap lai de khong lap vo han trong while(!isEmpty)
+                    DoublyLinkedList<Tenant> tmp;
                     while (!db.hangCho.isEmpty()) {
                         Tenant t;
                         if (!db.hangCho.dequeue(t)) break;
+                        tmp.insertBack(t);
+                    }
+                    tmp.traverseForward([&](const Tenant& t) { db.hangCho.enqueue(t); });
+
+                    int i = 0;
+                    tmp.traverseForward([&](const Tenant& t) {
                         i++;
                         ImGui::PushID(i);
                         ImGui::TextColored(gui::colors::textFaint(), "%d.", i);
@@ -221,8 +228,7 @@ public:
                         ImGui::TextColored(gui::colors::textFaint(), "(%s)",
                                            t.getMaNguoiThue().c_str());
                         ImGui::PopID();
-                        db.hangCho.enqueue(t);
-                    }
+                    });
                 }
             }
             gui::endCard();

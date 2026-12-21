@@ -245,7 +245,7 @@ private:
 
         // Thêm phòng
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(430, 0), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(430, 0), ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Thêm phòng mới", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::TextColored(gui::colors::textMuted(), "Mã phòng (VD: P301)");
             ImGui::SetNextItemWidth(-1);
@@ -297,7 +297,7 @@ private:
 
         //Sửa phòng 
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(440, 0), ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Cập nhật thông tin phòng", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::TextColored(gui::colors::textMuted(), "Phòng");
             ImGui::SameLine(0, 8);
@@ -369,7 +369,7 @@ private:
 
         //Chi tiết phòng 
         ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        ImGui::SetNextWindowSize(ImVec2(470, 0), ImGuiCond_Appearing);
+        ImGui::SetNextWindowSize(ImVec2(470, 0), ImGuiCond_Always);
         if (ImGui::BeginPopupModal("Chi tiết phòng", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             if (gui::fonts().title) ImGui::PushFont(gui::fonts().title);
             ImGui::TextUnformatted(detailTarget.getMaPhong().c_str());

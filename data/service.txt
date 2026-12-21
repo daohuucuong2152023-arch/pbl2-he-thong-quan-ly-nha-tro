@@ -1,3 +1,4 @@
-DV001|Internet|120000.00|1
-DV003|Giu xe|50000.00|1
-DV004|Dieu hoa|150000.00|1
+DV001|Internet cáp quang|100000.00|1
+DV002|Gửi xe máy|80000.00|1
+DV003|Rác và vệ sinh chung|30000.00|1
+DV004|Giặt sấy chung|100000.00|1
